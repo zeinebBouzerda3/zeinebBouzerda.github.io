@@ -407,6 +407,8 @@
   .footer-note { margin-top: 3rem; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
 
   /* ANIMATIONS */
+  .certif-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(30px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -420,13 +422,57 @@
   ::-webkit-scrollbar-thumb { background: var(--mauve-light); border-radius: 3px; }
 
   @media(max-width:900px){
-    nav { padding: 1rem 1.5rem; }
-    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
-    .hero-image { order: -1; }
-    .photo-frame { width: 220px; height: 260px; }
-    section { padding: 4rem 1.5rem; }
-    .about-grid, .skills-grid, .edu-grid { grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: 1fr 1fr; }
+    /* NAV */
+    nav { padding: 0.8rem 1.2rem; }
+    .nav-logo { font-size: 1.1rem; }
+    .nav-links { gap: 0.8rem; }
+    .nav-links a { font-size: 0.7rem; letter-spacing: 0.05em; }
+
+    /* HERO */
+    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; gap: 2rem; text-align: center; }
+    .hero-image { order: -1; justify-content: center; }
+    .hero-text { display: flex; flex-direction: column; align-items: center; }
+    .hero-subtitle { text-align: center; }
+    .hero-cta { justify-content: center; }
+    .photo-frame { width: 200px; height: 240px; }
+    .badge-1 { left: -10px; bottom: 10px; }
+    .badge-2 { right: -10px; top: 20px; }
+    .hero-name { font-size: 3rem; }
+
+    /* SECTIONS */
+    section { padding: 3rem 1.2rem; }
+    .section-title { font-size: 1.8rem; margin-bottom: 2rem; }
+
+    /* ABOUT */
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-stats { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* SKILLS */
+    .skills-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+    /* EDUCATION & CERTIF */
+    .edu-grid, .certif-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+    /* LANG */
+    .lang-grid { flex-direction: column; gap: 1rem; }
+    .lang-item { flex-direction: row; justify-content: flex-start; gap: 1rem; padding: 1rem 1.5rem; }
+
+    /* CONTACT */
+    .contact-links { flex-direction: column; align-items: center; gap: 0.8rem; }
+    .contact-link { width: 100%; max-width: 320px; justify-content: center; }
+
+    /* TIMELINE */
+    .timeline { padding-left: 1.2rem; }
+    .timeline-item { padding-left: 1.5rem; }
+  }
+
+  @media(max-width:480px){
+    .nav-links { gap: 0.5rem; }
+    .nav-links a { font-size: 0.62rem; }
+    .hero-name { font-size: 2.5rem; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .badge { font-size: 0.65rem; padding: 0.4rem 0.7rem; }
+    .btn { padding: 0.65rem 1.2rem; font-size: 0.78rem; }
   }
 </style>
 </head>
@@ -672,8 +718,13 @@
 <!-- CERTIFICATIONS -->
 <section style="background:white;" id="certifications">
   <p class="section-label reveal">✦ Certifications</p>
-  <h2 class="section-title reveal">Certifications <em>obtenues</em></h2>
-  <div class="edu-grid" style="grid-template-columns:repeat(3,1fr)">
+  <h2 class="section-title reveal"><em>16</em> certifications obtenues</h2>
+  <div class="certif-grid">
+
+    <div class="edu-card reveal">
+      <div class="edu-year">Cisco · Avr. 2026</div>
+      <div class="edu-degree">Data Analytics Essentials</div>
+    </div>
     <div class="edu-card reveal">
       <div class="edu-year">Microsoft · Mars 2026</div>
       <div class="edu-degree">Libérez la puissance des données avec Power BI</div>
@@ -684,10 +735,6 @@
       <div class="edu-school">Implementation and Auditing</div>
     </div>
     <div class="edu-card reveal">
-      <div class="edu-year">Cisco</div>
-      <div class="edu-degree">Data Analytics Essentials</div>
-    </div>
-    <div class="edu-card reveal">
       <div class="edu-year">AWS · Déc. 2025</div>
       <div class="edu-degree">AWS Academy Graduate</div>
       <div class="edu-school">Cloud Foundations</div>
@@ -696,6 +743,53 @@
       <div class="edu-year">Huawei · Déc. 2025</div>
       <div class="edu-degree">HCIA-Cloud Computing V5.5</div>
     </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">JLM Doctors · Nov. 2024</div>
+      <div class="edu-degree">Formation Secourisme</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Coursera · Sept. 2024</div>
+      <div class="edu-degree">Bases de la gestion de projet</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Udemy · Août 2024</div>
+      <div class="edu-degree">Airtable for Project Management</div>
+      <div class="edu-school">From Setup to Success</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Google Cloud · Août 2024</div>
+      <div class="edu-degree">Introduction to Large Language Models</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Google Cloud · Juil. 2024</div>
+      <div class="edu-degree">Introduction to Generative AI</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Coursera · Août 2024</div>
+      <div class="edu-degree">Learning How to Learn</div>
+      <div class="edu-school">Powerful mental tools to master tough subjects</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">DisasterReady</div>
+      <div class="edu-degree">Fondamentaux de la gestion de projet</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Coursera · Juil. 2024</div>
+      <div class="edu-degree">French Intermediate Course B1-B2</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Microsoft</div>
+      <div class="edu-degree">Principes fondamentaux d'une IA générative responsable</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Microsoft · Juil. 2024</div>
+      <div class="edu-degree">Fundamentals of Generative AI</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">Coursera</div>
+      <div class="edu-degree">Canva</div>
+    </div>
+
   </div>
 </section>
 
